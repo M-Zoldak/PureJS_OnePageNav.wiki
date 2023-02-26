@@ -1,8 +1,8 @@
 # PureJS_onePageNav wiki
 
-The PureJS_onePageNav library is designed to modify navigation links dynamically based on scroll offset and some additional helpful functionalities.
+The PureJS_onePageNav library is designed to dynamically manage states of navigation links based on scroll offset. It comes with several options that allow customize page navigation working as intended.
 
-You can check up the demo at https://github.com/Matheoz-sys/PureJS_onePageNav/demo
+You can check up the demo at [Github Pages](https://github.com/Matheoz-sys/PureJS_onePageNav/demo)
 
 ## Main functionalities
 
