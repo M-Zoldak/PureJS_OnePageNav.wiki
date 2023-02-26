@@ -1,4 +1,3 @@
-# Customization options for PureJS_onePageNav
 
 ## navLinksSelector
 A selector targeting anchor tags in some kind navigations.
@@ -114,7 +113,7 @@ type: string
 
 default: `false`
 
-# Another useful values
+# Operating on onePageNav object
 Those can be taken inside onChange method with `var.property`, 
 
 ## currentSection
