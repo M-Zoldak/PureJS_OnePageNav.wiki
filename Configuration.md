@@ -6,15 +6,6 @@ type: string
 
 default: `"nav a"`
 
-## differentActiveAnchor
-A selector to element, which obtain class active, if none section was reached or none is active while using exact match option.
-
-type: string
-
-default: `undefined`
-
-behavior: on undefined, first link in array will be set as active
-
 ## anchorActiveClass
 Class name that will be added on anchor if section was reached
 
@@ -35,6 +26,15 @@ type: number
 
 default: `50`
 
+## defaultActiveElement
+A selector to element, which obtain class active, if none section was reached or none is active while using `exactMatch` option.
+
+type: string
+
+default: `undefined`
+
+behavior: on undefined, first link in array will be set as active
+
 ## updateATagClass
 Indicates if anchor tags should become `active` class.
 
@@ -44,7 +44,7 @@ default: `true`
 
 ## defaultLinkActive
 Determines whether first link element should be set as active if no section reached. 
-May be combined with `exactMatch` option and/or `elementDefaultActive` option, to set some other Element to become class instead of first link.
+May be combined with `exactMatch` option and/or `defaultActiveElement` option, to set other element to become class instead of first link.
 
 type: boolean
 
@@ -63,7 +63,7 @@ type: boolean
 
 default: `false`
 ## updateHash
-Updates hash accordingly to section. Might be combined with exact match option, and need to be activated to `saveHashBetweenSections` property makes any 
+Updates hash accordingly to section. Might be combined with `exactMatch` option, and need to be activated to `saveHashBetweenSections` property makes any 
 
 type: string
 
@@ -83,14 +83,14 @@ type: array with selectors
 
 default: `[]`
 
-example usage to set classes on closest li and nav element
+Example usage to set classes on closest li and nav element
 ```JavaScript
 {
     parentsObtainingActiveClass = ["li", "nav"]
 }
 ```
 ## allowedPaths
-Array with paths, where script will be evaluated e.g `['', '/', '/start']`. Path can be given as regex. Path will be matched using match function, it means for simple `["/start"]` path, every subsites like "/start/subsite..." will be matched. See useful regexes below.
+Array with paths, where script will be evaluated. Path will be evaluated with `match` function. You can use some of useful regexes below to enclose script only to one particular site or sites set.
 
 type: array of regex
 
@@ -99,9 +99,10 @@ default: `[]`
 Useful regexes:
 - `^[^/]*/$` - use it to let script working only on root page - `"/"`
 - `^/demo/$` - use to match exact site e.g. - `"/demo/"`
+- `^/demo/` - use to match demo and all subsites, which path begins with 'demo' e.g. - `"/demo/subsite/..."`
 
 ## onChange
-Array of functions, that should be fired when section changes. Callback function receives onePageNav object: callback(this)
+Array of functions, that should be fired when section changes. Callback function receives onePageNav object: callback(onePageNavObject)
 
 type: array
 
@@ -128,8 +129,8 @@ Keeps all links matched to navLinksSelector value.
 ## sections
 Array with all sections matched to navLinks.
 
-## defaultActiveElement
-Element that has been matched with `differentActiveAnchor` selector.
+## elementDefaultActive
+Element that has been matched with `defaultActiveElement` selector.
 
 ## Checking methods
 
