@@ -1,4 +1,4 @@
-# PureJS_onePageNav customization options
+# Customization options for PureJS_onePageNav
 
 ## navLinksSelector
 A selector targeting anchor tags in some kind navigations.
