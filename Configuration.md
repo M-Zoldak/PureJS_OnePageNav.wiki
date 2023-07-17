@@ -115,7 +115,7 @@ type: string
 default: `false`
 
 # Operating on onePageNav object
-Those can be taken inside onChange method with `var.property`, 
+These properties are present at object passed into onChange callback, 
 
 ## currentSection
 Keeps active section after change.
@@ -134,18 +134,4 @@ Element that has been matched with `defaultActiveElement` selector.
 
 ## Checking methods
 
-If you want to check, where section finds itself accordingly to current offset, use one of these methods:
-- `onePageNav.isExactlyInsideSection(section)`
-- `onePageNav.isAboveSectionOffsetTop(section)`
-- `onePageNav.isAboveSectionOffsetBottom(section)`
-- `onePageNav.isBelowSectionOffsetTop(section)`
-- `onePageNav.isBelowSectionOffsetBottom(section)`
-
-Example
-```Javascript
-onChange: [callbackFunction(onePageNav){
-    if(onePageNav.isBelowSectionOffsetBottom(onePageNav.sections[2])){
-        onePageNav.sections[2].classList.add("section_above");
-    } 
-}]
-```
+If you want to check, where section finds itself accordingly to current offset, use Class Offset.(documentation not fully )
